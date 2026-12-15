@@ -19,6 +19,7 @@ const scope={postcssPlugin:'hanko-studio-scope',Rule(rule){
   rule.selector=selectorParser(selectors=>selectors.each(selector=>{
     const raw=String(selector).trim();
     if(raw.startsWith('.hanko-theme-studio'))return;
+    if(/^:root\S/.test(raw)){selector.walkPseudos(pseudo=>{if(pseudo.value===':root')pseudo.replaceWith(selectorParser.className({value:'hanko-theme-studio'}));});return;}
     if(/:root|:host|^(?:html|body)(?:\b|$)/.test(raw)){selector.replaceWith(selectorParser().astSync('.hanko-theme-studio').first);return;}
     if(/^\[data-theme=/.test(raw)){selector.prepend(selectorParser.className({value:'hanko-theme-studio'}));return;}
     selector.prepend(selectorParser.combinator({value:' '}));selector.prepend(selectorParser.className({value:'hanko-theme-studio'}));

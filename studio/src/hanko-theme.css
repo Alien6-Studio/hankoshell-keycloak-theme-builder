@@ -1,0 +1,124 @@
+/*
+ * HankoShell on ELEA for the Studio chrome, in the hanko.sh palette (paper #FAFAF8, ink #111820,
+ * rose #CC3355 in both appearances) shared with packages/marketing/src/app/hanko-theme.css.
+ *
+ * ELEA (@alien6-studio/elea-tokens) is the token source. The Studio sets data-theme on its own
+ * root element rather than on :root, so every override is scoped to [data-theme] and declares the
+ * ramps next to the roles that reference them. Unlayered on purpose: it wins over `@layer elea.tokens`.
+ * Generated Keycloak themes never read these tokens.
+ */
+
+[data-theme="dark"],
+[data-theme="light"] {
+  /* The Studio keeps its rounder controls. */
+  --elea-radius-sm: 0.375rem;
+  --elea-radius-md: 0.625rem;
+  --elea-radius-lg: 0.8rem;
+  --elea-radius-xl: 1rem;
+
+  /* Primary: HankoShell rose (#CC3355 at 500). */
+  --elea-color-primary-50: #fdf3f5;
+  --elea-color-primary-100: #fae8ec;
+  --elea-color-primary-200: #f4c9d3;
+  --elea-color-primary-300: #e89aae;
+  --elea-color-primary-400: #dd6a85;
+  --elea-color-primary-500: #cc3355;
+  --elea-color-primary-600: #b32649;
+  --elea-color-primary-700: #991a3a;
+  --elea-color-primary-800: #761531;
+  --elea-color-primary-900: #521024;
+  --elea-color-primary-950: #300814;
+
+  /* Secondary: HankoShell water (#2A5060 at 700). */
+  --elea-color-secondary-50: #f2f8fb;
+  --elea-color-secondary-100: #e0eef5;
+  --elea-color-secondary-200: #b8ccd8;
+  --elea-color-secondary-300: #8faabb;
+  --elea-color-secondary-400: #62869a;
+  --elea-color-secondary-500: #44697c;
+  --elea-color-secondary-600: #335a6c;
+  --elea-color-secondary-700: #2a5060;
+  --elea-color-secondary-800: #203f4d;
+  --elea-color-secondary-900: #18303f;
+
+  /* Neutral: HankoShell ink. */
+  --elea-color-neutral-50: #f5f3ef;
+  --elea-color-neutral-100: #e8e4de;
+  --elea-color-neutral-200: #bdcad1;
+  --elea-color-neutral-300: #abbcc7;
+  --elea-color-neutral-400: #8299a8;
+  --elea-color-neutral-500: #587080;
+  --elea-color-neutral-600: #435b6a;
+  --elea-color-neutral-700: #354754;
+  --elea-color-neutral-800: #283a47;
+  --elea-color-neutral-900: #18232c;
+  --elea-color-neutral-950: #111820;
+
+  --elea-color-action-primary-text: #ffffff;
+  --elea-color-action-secondary-text: #ffffff;
+}
+
+/* Raised and card surfaces, the focus glow and the empty chart track have no ELEA role. */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --elea-color-surface-default: var(--elea-color-neutral-950);
+  --elea-color-surface-subtle: #141f28;
+  --elea-color-surface-muted: var(--elea-color-neutral-800);
+  --hanko-color-surface-raised: var(--elea-color-neutral-900);
+  --hanko-color-surface-card: #1d2c36;
+
+  --elea-color-text-default: var(--elea-color-neutral-50);
+  --elea-color-text-muted: var(--elea-color-neutral-200);
+  --elea-color-text-subtle: var(--elea-color-neutral-300);
+  --elea-color-text-accent: var(--elea-color-primary-500);
+
+  --elea-color-border-default: var(--elea-color-neutral-700);
+  --elea-color-border-strong: #526775;
+  --elea-color-focus: var(--elea-color-primary-500);
+  --hanko-color-ring-glow: oklch(0.64 0.20 12 / 0.18);
+  --hanko-color-chart-empty: oklch(0.32 0.008 215);
+
+  --elea-color-action-primary: var(--elea-color-primary-500);
+  --elea-color-action-primary-hover: oklch(0.52 0.19 12);
+  --elea-color-action-secondary: oklch(0.48 0.07 220);
+
+  --elea-color-success: oklch(0.75 0.14 155);
+  --elea-color-warning: oklch(0.79 0.15 75);
+  --elea-color-danger: oklch(0.68 0.21 27);
+  --elea-color-info: oklch(0.73 0.11 210);
+
+  --elea-shadow-md: 0 4px 16px -6px oklch(0 0 0 / 0.35);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --elea-color-surface-default: #fafaf8;
+  --elea-color-surface-subtle: #f0ede8;
+  --elea-color-surface-muted: #f0ede8;
+  --hanko-color-surface-raised: #ffffff;
+  --hanko-color-surface-card: #ffffff;
+
+  --elea-color-text-default: var(--elea-color-neutral-950);
+  --elea-color-text-muted: var(--elea-color-neutral-600);
+  --elea-color-text-subtle: var(--elea-color-neutral-500);
+  --elea-color-text-accent: var(--elea-color-primary-500);
+
+  --elea-color-border-default: #ddd8d0;
+  --elea-color-border-strong: #b8b0a8;
+  --elea-color-focus: var(--elea-color-primary-500);
+  --hanko-color-ring-glow: oklch(0.52 0.20 12 / 0.14);
+  --hanko-color-chart-empty: oklch(0.93 0.004 215);
+
+  --elea-color-action-primary: var(--elea-color-primary-500);
+  --elea-color-action-primary-hover: var(--elea-color-primary-700);
+  --elea-color-action-secondary: oklch(0.38 0.07 220);
+
+  --elea-color-success: oklch(0.48 0.15 155);
+  --elea-color-warning: oklch(0.58 0.16 70);
+  --elea-color-danger: oklch(0.54 0.21 27);
+  --elea-color-info: oklch(0.46 0.10 210);
+
+  --elea-shadow-md: 0 4px 16px -6px oklch(0 0 0 / 0.08);
+}

@@ -49,6 +49,7 @@
     "ajv": "8.20.0"
   },
   "devDependencies": {
+    "@alien6-studio/elea-tokens": "0.1.9",
     "@alien6-studio/hankoshell-theme-catalog": "0.2.1",
     "@axe-core/playwright": "4.14.0",
     "@tailwindcss/postcss": "4.1.18",
