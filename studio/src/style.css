@@ -1,4 +1,6 @@
 @import 'tailwindcss' source(none);
+@import '@alien6-studio/elea-tokens/elea.css';
+@import './hanko-theme.css';
 @import './dashboard-tokens.css';
 @import './brand/fonts.css';
 @source './';
