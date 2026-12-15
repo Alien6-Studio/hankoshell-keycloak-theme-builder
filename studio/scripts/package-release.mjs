@@ -2,10 +2,7 @@ import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';import {resolve,dir
 import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),out=resolve(root,'artifacts/release');await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});
 const pkg=JSON.parse(await readFile(resolve(root,'package.json'),'utf8'));
-const catalogue=JSON.parse(await readFile(resolve(root,'../vendor/theme-catalog-source.json'),'utf8'));
-const {archive,archiveSha256,...catalogueSource}=catalogue;
-assert.deepEqual(JSON.parse(await readFile(createRequire(import.meta.url).resolve('@alien6/hankoshell-theme-catalog/source.json'),'utf8')),catalogueSource,'The installed catalogue must match the pinned source.');
-assert.equal(createHash('sha256').update(await readFile(resolve(root,'../vendor',archive))).digest('hex'),archiveSha256,'The catalogue archive must match its pinned SHA-256.');
+const catalogue=JSON.parse(await readFile(createRequire(import.meta.url).resolve('@alien6-studio/hankoshell-theme-catalog/source.json'),'utf8'));
 const packed=spawnSync('npm',['pack','--json','--pack-destination',out],{cwd:root,encoding:'utf8',env:{...process.env,npm_config_cache:process.env.THEME_STUDIO_NPM_CACHE||resolve(root,'../.theme-kit/npm-cache')}});if(packed.status!==0)throw Error(packed.stderr);
 const npmArchive=JSON.parse(packed.stdout)[0].filename;const zipName=`hanko-theme-studio-${pkg.version}-site.zip`;
 const script=`from pathlib import Path\nimport zipfile\nroot=Path(${JSON.stringify(resolve(root,'site'))})\nwith zipfile.ZipFile(${JSON.stringify(resolve(out,zipName))},'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as archive:\n for file in sorted(root.rglob('*')):\n  if file.is_file():\n   info=zipfile.ZipInfo(file.relative_to(root).as_posix(),date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o644<<16;archive.writestr(info,file.read_bytes())\n`;

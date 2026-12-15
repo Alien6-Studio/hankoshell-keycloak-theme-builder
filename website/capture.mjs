@@ -5,12 +5,12 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {catalogue} from '@alien6/hankoshell-theme-catalog';
+import {catalogue} from '@alien6-studio/hankoshell-theme-catalog';
 import {staticServer} from '../studio/test/static-server.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),output=resolve(root,'website/assets/themes'),temporary=resolve(root,'.theme-kit/website-capture');
 const {chromium}=createRequire(resolve(root,'package.json'))('playwright');
-const source=JSON.parse(await readFile(resolve(root,'vendor/theme-catalog-source.json'),'utf8'));
+const source=JSON.parse(await readFile(createRequire(import.meta.url).resolve('@alien6-studio/hankoshell-theme-catalog/source.json'),'utf8'));
 await mkdir(output,{recursive:true});await mkdir(temporary,{recursive:true});
 const server=await staticServer(resolve(root,'studio/site'));let browser;
 const socialOnly=process.argv.includes('--social-only');

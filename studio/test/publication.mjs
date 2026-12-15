@@ -12,7 +12,7 @@ const png=await readFile(new URL('../../test/fixtures/raster.png',import.meta.ur
 const report={version:JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version,date:new Date().toISOString(),checks:[],accessibility:[]};
 async function exported(page){const waiting=page.waitForEvent('download');await page.getByRole('button',{name:"Export project",exact:true}).click();return JSON.parse(await readFile(await(await waiting).path(),'utf8'));}
 const minimal={format:'hanko.theme-studio.project/v1',name:'empty',pages:{'login:0':{blocks:[]}},media:[],destination:{mode:'standalone',url:'',realm:'',scope:'realm',client:'',theme:'empty'},publication:{status:'draft',built:false,deployed:false,attached:false}};
-import {catalogue} from '@alien6/hankoshell-theme-catalog';
+import {catalogue} from '@alien6-studio/hankoshell-theme-catalog';
 async function importProject(page,document){await page.getByRole('button',{name:'JSON',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.getByRole('tab',{name:"Project",exact:true}).click();await dialog.getByRole('textbox',{name:"JSON document"}).fill(JSON.stringify(document));await dialog.getByRole('button',{name:"Import project",exact:true}).click();await dialog.waitFor({state:'detached'});}
 try{
  for(const name of (process.env.STUDIO_BROWSERS||'chromium,firefox,webkit').split(',')){

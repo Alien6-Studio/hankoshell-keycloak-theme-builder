@@ -1,5 +1,7 @@
 # HankoShell Theme Studio
 
+[![Studio on npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-theme-studio?label=studio)](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-studio) [![Catalogue on npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-theme-catalog?label=catalogue)](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-catalog)
+
 Visual editor shared by the standalone builder and the Hanko Dashboard. React module, shadcn/Radix controls, scoped styles, guided blocks, media uploads, editable translations and interactive account/administration previews.
 
 The gallery includes **16 complete themes**: 18 screens each, eight content languages including Arabic and Hebrew RTL, eight photographic directions and four reusable sections. The gallery, exploration dialog and editor use the same catalogue documents and rendering frame. Previews start in English and preserve the selected language when opened in the editor. Apply a whole theme or one page while choosing whether to retain your brand and existing content. Save personal templates in the host library; standalone projects and templates use IndexedDB in the current browser. Export JSON for backup and sharing. The gallery and its theme descriptions use English. Editing controls are currently French; theme content supports all eight languages. Projects show their unsaved state, and a document close/reload prompts when changes remain. Browser history and deep links for editor states are not connected yet.
@@ -74,9 +76,9 @@ Load this browser component without SSR in Next.js. The host owns authentication
 
 ## Catalogue source
 
-`@alien6/hankoshell-theme-catalog` provides the canonical theme manifest, 288 authored page documents, shared translations and authored layout recipes. Theme content, photographs, font sources, generation prompts and design documentation live in the [hankoshell-theme-catalog](https://github.com/Alien6-Studio/hankoshell-theme-catalog) repository. Studio owns the editing controls and generic renderer. There is no editable catalogue copy here.
+`@alien6-studio/hankoshell-theme-catalog` provides the canonical theme manifest, 288 authored page documents, shared translations and authored layout recipes. Theme content, photographs, font sources, generation prompts and design documentation live in the [hankoshell-theme-catalog](https://github.com/Alien6-Studio/hankoshell-theme-catalog) repository. Studio owns the editing controls and generic renderer. There is no editable catalogue copy here.
 
-The builder pins a reviewed archive and its provenance under `vendor/`. From the builder root, run `npm run catalog:update -- /path/to/theme-catalog.tgz`, then rebuild Studio. This updates both lockfiles without requiring a sibling checkout. Built package archives include the catalogue content and remain independently installable. The release manifest records the catalogue revision and archive SHA-256.
+The builder pins the catalogue version that matches its own in both lockfiles. To update it, run `npm install --save-exact @alien6-studio/hankoshell-theme-catalog@<version>` in the builder root and in `studio/`, then rebuild Studio. Built package archives include the catalogue content and remain independently installable. The release manifest records the catalogue revision and content fingerprint.
 
 The **Vibrant** filter selects Zest, Parade, Bloom and Shore. The old `design-proposals.html` URL opens this same Studio gallery. Gallery cards use four columns on large screens, three on standard desktop screens, two on tablets and one on mobile. Light/dark Studio colors are scoped to the Studio shell; each theme owns its preview colors, input placeholders and typography. Self-contained font faces require `font-src 'self' data:` in a hosting CSP; script execution remains restricted to local scripts.
 

@@ -4,7 +4,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {resolve,extname,sep,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
-import {catalogue} from '@alien6/hankoshell-theme-catalog';
+import {catalogue} from '@alien6-studio/hankoshell-theme-catalog';
 
 const directory=dirname(fileURLToPath(import.meta.url)),root=resolve(directory,'..'),site=resolve(directory,'dist');
 const {chromium}=createRequire(resolve(root,'package.json'))('playwright');

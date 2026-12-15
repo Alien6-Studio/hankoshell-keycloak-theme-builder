@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {catalogue} from '@alien6/hankoshell-theme-catalog';
+import {catalogue} from '@alien6-studio/hankoshell-theme-catalog';
 
 const directory=dirname(fileURLToPath(import.meta.url)),root=resolve(directory,'..'),output=resolve(directory,'dist');
 const siteURL=new URL(process.env.PUBLIC_SITE_URL||'https://studio.hanko.sh/');if(!siteURL.pathname.endsWith('/'))siteURL.pathname+='/';
@@ -12,7 +12,7 @@ const version=JSON.parse(await readFile(resolve(root,'package.json'),'utf8')).ve
 const repository='https://github.com/Alien6-Studio/hankoshell-keycloak-theme-builder',catalogRepository='https://github.com/Alien6-Studio/hankoshell-theme-catalog',release=repository+'/releases/latest';
 const npmBuilder='https://www.npmjs.com/package/@alien6-studio/hankoshell-keycloak-theme-builder';
 const npmStudio='https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-studio';
-const source=JSON.parse(await readFile(resolve(root,'vendor/theme-catalog-source.json'),'utf8'));
+const source=JSON.parse(await readFile(createRequire(import.meta.url).resolve('@alien6-studio/hankoshell-theme-catalog/source.json'),'utf8'));
 const mark=await readFile(resolve(root,'studio/src/brand/mark.svg'),'utf8');
 const images=JSON.parse(await readFile(resolve(directory,'assets/themes/manifest.json'),'utf8'));
 assert.equal(images.catalogueContentSha256,source.contentSha256,'Regenerate website previews with npm run website:capture after updating the catalogue.');
@@ -64,7 +64,7 @@ const appearanceTokens=['light','dark'].map(mode=>{const start=tokens.indexOf(`[
 await writeFile(resolve(output,'styles.css'),fonts+'\n'+appearanceTokens+'\n'+await readFile(resolve(directory,'styles.css'),'utf8')+'\n'+await readFile(resolve(root,'studio/src/appearance-control.css'),'utf8'));
 await cp(resolve(directory,'app.js'),resolve(output,'app.js'));
 await cp(resolve(directory,'appearance.js'),resolve(output,'appearance.js'));
-await writeFile(resolve(output,'assets/FONT-LICENSES.txt'),await readFile(createRequire(import.meta.url).resolve('@alien6/hankoshell-theme-catalog/font-notices.txt'),'utf8')+'\n\n'+await readFile(resolve(root,'studio/src/brand/OFL.txt'),'utf8'));
+await writeFile(resolve(output,'assets/FONT-LICENSES.txt'),await readFile(createRequire(import.meta.url).resolve('@alien6-studio/hankoshell-theme-catalog/font-notices.txt'),'utf8')+'\n\n'+await readFile(resolve(root,'studio/src/brand/OFL.txt'),'utf8'));
 const template=await readFile(resolve(directory,'index.html'),'utf8');
 const heroThemes=['zeste','maison','precision','parade'].map(id=>catalogue.themes.find(theme=>theme.id===id));
 const replacements={HEAD:head({title:'HankoShell Studio — Open-source Keycloak Theme Studio & Online Demo',description:'Design complete Keycloak themes visually. Explore 16 open-source designs, edit 18 screens in eight languages, and export native themes or React/Next screens.'}),HEADER:header(),FOOTER:footer(),HERO_THEMES:heroThemes.map((theme,index)=>`<button type="button" data-hero-theme="${theme.id}" data-name="${escape(theme.name)}" data-number="${theme.design.number}" aria-pressed="${index===0}"><span class="theme-dot" style="--dot-color:${theme.style.accent}"></span>${escape(theme.name)}</button>`).join(''),FILTERS:[['all','All directions'],...Object.entries(families)].map(([id,label])=>`<button type="button" data-filter="${id}" aria-pressed="${id==='all'}">${escape(label)} <span>${id==='all'?ordered.length:ordered.filter(theme=>theme.design.family===id).length}</span></button>`).join(''),THEMES:ordered.map(theme=>card(theme)).join(''),FAQ:faqs.map(([question,answer])=>`<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`).join(''),INSTALL_COMMAND:'npm install @alien6-studio/hankoshell-keycloak-theme-builder',NPM_BUILDER:npmBuilder,NPM_STUDIO:npmStudio};

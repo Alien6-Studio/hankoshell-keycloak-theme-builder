@@ -1,4 +1,4 @@
-import {catalogue,pageTemplates as templates} from '@alien6/hankoshell-theme-catalog';
+import {catalogue,pageTemplates as templates} from '@alien6-studio/hankoshell-theme-catalog';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';

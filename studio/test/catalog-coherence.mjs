@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {staticServer} from './static-server.mjs';
 const require=createRequire(new URL('../../package.json',import.meta.url));
 const {chromium}=require('playwright');
-import {catalogue,pageTemplates} from '@alien6/hankoshell-theme-catalog';
+import {catalogue,pageTemplates} from '@alien6-studio/hankoshell-theme-catalog';
 const out=new URL('../../.theme-kit/catalog-coherence/',import.meta.url);await mkdir(out,{recursive:true});
 const server=await staticServer(fileURLToPath(new URL('../site',import.meta.url)));
 const browser=await chromium.launch({headless:true});

@@ -1,4 +1,4 @@
-import {translations as data} from '@alien6/hankoshell-theme-catalog';
+import {translations as data} from '@alien6-studio/hankoshell-theme-catalog';
 import type { Block, NativePart, Page } from './model';
 
 export type Locale = keyof typeof data.locales;
