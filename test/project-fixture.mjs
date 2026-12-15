@@ -1,4 +1,4 @@
-import {catalogue,pageTemplates} from '@alien6/hankoshell-theme-catalog';
+import {catalogue,pageTemplates} from '@alien6-studio/hankoshell-theme-catalog';
 import {writeFile,mkdir} from 'node:fs/promises';import {dirname,resolve} from 'node:path';import {fileURLToPath} from 'node:url';
 export async function projectFixture(themeId='evidence'){
  if(!catalogue.themes.some(theme=>theme.id===themeId))throw Error('Unknown fixture theme');

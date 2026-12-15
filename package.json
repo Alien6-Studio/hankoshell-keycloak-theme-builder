@@ -1,6 +1,6 @@
 {
   "name": "@alien6-studio/hankoshell-keycloak-theme-builder",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Open-source Keycloak theme builder with a visual editor, portable exports and React components",
   "type": "module",
   "license": "Apache-2.0",
@@ -77,7 +77,6 @@
     "test:project-browser": "node test/project-browser.mjs",
     "test:project-email": "node test/project-email.mjs",
     "test:package": "node test/package-consumer.mjs",
-    "catalog:update": "node scripts/update-theme-catalog.mjs",
     "website:build": "npm run build:site --prefix studio && node website/build.mjs",
     "website:capture": "node website/capture.mjs",
     "website:test": "node website/test.mjs"
@@ -101,7 +100,7 @@
     "react-dom": "^19.1.0",
     "typescript": "^7.0.2",
     "esbuild": "0.28.2",
-    "@alien6/hankoshell-theme-catalog": "file:vendor/alien6-hankoshell-theme-catalog-0.1.0-c7020f3569a4.tgz"
+    "@alien6-studio/hankoshell-theme-catalog": "0.2.0"
   },
   "publishConfig": {
     "access": "public"

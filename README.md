@@ -5,6 +5,9 @@
 Build native Keycloak themes from React and brand configuration. Preview them locally, compile a JAR through the CLI or Node API, and publish appearance changes without rebuilding. Use it independently or embed it in your platform; no Hanko services or credentials are required.
 
 [![CI](https://github.com/Alien6-Studio/hankoshell-keycloak-theme-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/Alien6-Studio/hankoshell-keycloak-theme-builder/actions/workflows/ci.yml)
+[![Builder on npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-keycloak-theme-builder?label=builder)](https://www.npmjs.com/package/@alien6-studio/hankoshell-keycloak-theme-builder)
+[![Studio on npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-theme-studio?label=studio)](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-studio)
+[![Catalogue on npm](https://img.shields.io/npm/v/@alien6-studio/hankoshell-theme-catalog?label=catalogue)](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-catalog)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 ## Theme Studio in pictures
@@ -171,16 +174,17 @@ After the first public release, the [Keycloak extensions catalog](https://www.ke
 
 Built with [Keycloakify](https://docs.keycloakify.dev/). See the [Keycloak theme guide](https://www.keycloak.org/ui-customization/themes) for server configuration. Apache-2.0 licensed.
 
-The Studio navigation can be inspected in [studio/sitemap.xml](studio/sitemap.xml). The [catalogue source snapshot](vendor/theme-catalog-source.json) contains 16 complete themes with independent names and designs, including four vivid photographic directions. Each theme provides 18 editable screens and eight content languages.
+The Studio navigation can be inspected in [studio/sitemap.xml](studio/sitemap.xml). The [theme catalogue](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-catalog) contains 16 complete themes with independent names and designs, including four vivid photographic directions. Each theme provides 18 editable screens and eight content languages.
 
 ## Catalogue ownership
 
-[hankoshell-theme-catalog](https://github.com/Alien6-Studio/hankoshell-theme-catalog) owns all theme documents, original assets, font sources, content translations and authored layout recipes. This builder owns the editor, generic rendering, contracts and Keycloak/React export engines. It consumes one reviewed catalogue archive at build time, pinned by SHA-256 in `vendor/theme-catalog-source.json` and both npm lockfiles. There is no editable `studio/catalog` copy and no required sibling checkout. The release manifest records the catalogue revision and archive hash alongside the builder revision.
+[hankoshell-theme-catalog](https://github.com/Alien6-Studio/hankoshell-theme-catalog) owns all theme documents, original assets, font sources, content translations and authored layout recipes. This builder owns the editor, generic rendering, contracts and Keycloak/React export engines. It consumes the [published catalogue package](https://www.npmjs.com/package/@alien6-studio/hankoshell-theme-catalog) at build time, pinned to an exact version with its registry integrity hash in both npm lockfiles. There is no editable `studio/catalog` copy and no required sibling checkout. The release manifest records the catalogue revision and content fingerprint alongside the builder revision.
 
-To update the catalogue, build an archive in its own repository and pass it explicitly:
+The builder, Studio and catalogue packages share one version number, so a builder release pins the catalogue release of the same version. To update the catalogue, release it from its own repository, then raise the pin:
 
 ```sh
-npm run catalog:update -- /path/to/alien6-hankoshell-theme-catalog-0.1.0.tgz
+npm install --save-exact @alien6-studio/hankoshell-theme-catalog@<version>
+npm install --save-exact --prefix studio @alien6-studio/hankoshell-theme-catalog@<version>
 npm run build
 npm run build:site --prefix studio
 ```

@@ -63,7 +63,7 @@ createRoot(document.getElementById('root')!).render(<ThemeStudio {...props}/>);
   const code=await readFile(await(await downloaded).path(),'utf8');
   assert.match(code,/createIdentityTheme/);assert.match(code,/renderNative/);assert.match(code,/identity-subpages/);
   assert.doesNotMatch(code,/@alien6\/hankoshell-typescript-adk/);
-  assert.doesNotMatch(code,/@alien6\/hankoshell-theme-catalog/,'Exported application source has no runtime catalogue dependency');
+  assert.doesNotMatch(code,/@alien6-studio\/hankoshell-theme-catalog/,'Exported application source has no runtime catalogue dependency');
   assert.deepEqual(external,[]);assert.deepEqual(errors,[]);
   console.log('Clean archive installation passed: public types, native API, bundled validators, full gallery, scoped CSS and React source export without a sibling checkout.');
 } finally {

@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 import {generateContracts} from './contracts.mjs';
 import {generateSitemap} from './sitemap.mjs';
 import {writeNotices} from './notices.mjs';
-import {catalogue} from '@alien6/hankoshell-theme-catalog';
+import {catalogue} from '@alien6-studio/hankoshell-theme-catalog';
 await generateSitemap();
 await generateContracts();
 import postcss from 'postcss';

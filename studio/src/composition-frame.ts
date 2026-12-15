@@ -1,5 +1,5 @@
 /** Shared layout recipes for the editor, native themes and application exports. */
-import {frameCss as catalogFrameCss} from '@alien6/hankoshell-theme-catalog/frames';
+import {frameCss as catalogFrameCss} from '@alien6-studio/hankoshell-theme-catalog/frames';
 export {frameVariables} from './frame-variables';
 export const frameCss = `
 [data-hanko-frame] [data-hanko-slot]:empty{display:none}

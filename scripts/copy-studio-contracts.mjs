@@ -9,5 +9,5 @@ const {build}=await import('esbuild');
 await build({entryPoints:[fileURLToPath(new URL('studio/src/composition-frame.ts',root))],outfile:fileURLToPath(new URL('dist/composition-frame.js',root)),bundle:true,format:'esm',target:'es2022'});
 await copyFile(new URL('src/composition-frame.d.ts',root),new URL('dist/composition-frame.d.ts',root));
 
-const fontNotices=await readFile(createRequire(import.meta.url).resolve('@alien6/hankoshell-theme-catalog/font-notices.txt'),'utf8');
+const fontNotices=await readFile(createRequire(import.meta.url).resolve('@alien6-studio/hankoshell-theme-catalog/font-notices.txt'),'utf8');
 await writeFile(new URL('dist/THIRD_PARTY_FONT_NOTICES.txt',root),fontNotices);

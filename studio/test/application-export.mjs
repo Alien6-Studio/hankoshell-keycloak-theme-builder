@@ -1,4 +1,4 @@
-import {catalogue,pageTemplates} from '@alien6/hankoshell-theme-catalog';
+import {catalogue,pageTemplates} from '@alien6-studio/hankoshell-theme-catalog';
 const authoredPage=(theme,name)=>structuredClone(pageTemplates['themes/'+theme+'/pages/'+name+'.json']);
 import assert from 'node:assert/strict';import {mkdir,readFile,writeFile} from 'node:fs/promises';import {resolve,dirname} from 'node:path';import {fileURLToPath} from 'node:url';import {createRequire} from 'node:module';import {build} from 'esbuild';import {staticServer} from './static-server.mjs';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),require=createRequire(resolve(root,'../package.json')),{chromium}=require('playwright');
