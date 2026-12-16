@@ -25,7 +25,16 @@ const scope={postcssPlugin:'hanko-studio-scope',Rule(rule){
     selector.prepend(selectorParser.combinator({value:' '}));selector.prepend(selectorParser.className({value:'hanko-theme-studio'}));
   })).processSync(rule.selector);
 }};
-const css=await postcss([tailwind({base:root}),scope]).process(await readFile(resolve(root,'src/style.css'),'utf8'),{from:resolve(root,'src/style.css'),to:resolve(dist,'studio.css')});
+// Imported font faces are embedded so the published stylesheet never points into this checkout.
+const embedFonts={postcssPlugin:'hanko-studio-embed-fonts',async AtRule(rule){
+  if(rule.name!=='font-face')return;
+  for(const decl of rule.nodes.filter(node=>node.type==='decl'&&node.prop==='src')){
+    let value=decl.value;
+    for(const [match,file] of decl.value.matchAll(/url\(\s*["']?([^"')]+?\.woff2)["']?\s*\)/g)) value=value.replace(match,`url(data:font/woff2;base64,${(await readFile(resolve(dist,file))).toString('base64')})`);
+    decl.value=value;
+  }
+}};
+const css=await postcss([tailwind({base:root}),scope,embedFonts]).process(await readFile(resolve(root,'src/style.css'),'utf8'),{from:resolve(root,'src/style.css'),to:resolve(dist,'studio.css')});
 await writeFile(resolve(dist,'studio.css'),css.css);
 const kinds=['theme','page','project','plugin','catalog','translations'];
 const schemas=Object.fromEntries(await Promise.all(kinds.map(async kind=>{

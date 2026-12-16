@@ -1,6 +1,6 @@
 {
   "name": "@alien6-studio/hankoshell-theme-studio",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "type": "module",
   "license": "Apache-2.0",
   "description": "Open-source visual theme studio for any Keycloak deployment, standalone or embedded in React",
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@alien6-studio/elea-tokens": "0.1.9",
-    "@alien6-studio/hankoshell-theme-catalog": "0.2.1",
+    "@alien6-studio/hankoshell-theme-catalog": "0.2.2",
     "@axe-core/playwright": "4.14.0",
     "@tailwindcss/postcss": "4.1.18",
     "@types/node": "^22.0.0",
