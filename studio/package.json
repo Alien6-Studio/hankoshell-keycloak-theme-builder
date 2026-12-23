@@ -62,7 +62,7 @@
     "lucide-react": "^0.469.0",
     "otpauth": "9.5.2",
     "postcss": "8.5.32",
-    "postcss-selector-parser": "7.1.7",
+    "postcss-selector-parser": "7.1.8",
     "qrcode": "1.5.4",
     "radix-ui": "^1.6.7",
     "tailwindcss": "4.1.18",
