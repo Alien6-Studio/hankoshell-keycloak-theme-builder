@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { resolve, join } from "node:path";
 import { randomUUID, createHash, createHmac } from "node:crypto";
 import { chromium } from "playwright";
+import { signInPage, signInStructure } from "./sign-in-page.mjs";
 
 const jar = resolve(process.env.THEME_JAR ?? "artifacts/aurora-theme.jar");
 const matrix = JSON.parse(await readFile(new URL('./keycloak-matrix.json', import.meta.url), 'utf8'));
@@ -64,6 +65,21 @@ try {
     if (action) auth.searchParams.set("kc_action", action);
     await page.goto(auth.href); await page.locator("#username").fill(username); await page.locator("#password").fill(password); await page.locator("#kc-login").click();
     return verifier;
+  }
+  // The served page must be the previewed one, including its refusal of a wrong password.
+  {
+    const auth = new URL(`${issuer}/protocol/openid-connect/auth`);
+    auth.search = new URLSearchParams({ client_id: "theme-browser", redirect_uri: callback, response_type: "code", scope: "openid", code_challenge: createHash("sha256").update(randomUUID() + randomUUID()).digest("base64url"), code_challenge_method: "S256" }).toString();
+    await page.goto(auth.href); await page.locator("#kc-form-login").waitFor();
+    assert.deepEqual(await signInStructure(page.locator("body")), signInPage, "Served sign-in page");
+    await page.locator("#password").fill("wrong"); await page.locator(".hk-pw-toggle").click();
+    assert.equal(await page.locator("#password").getAttribute("type"), "text");
+    await page.locator("#username").fill("profile-user"); await page.locator("#kc-login").click();
+    await page.locator("#input-error").waitFor();
+    assert.equal(await page.locator("#username").inputValue(), "profile-user");
+    assert.equal(await page.locator('[role="alert"]').count(), 0, "The refusal is shown once, next to the fields");
+    await page.locator('a[href*="reset-credentials"]').waitFor();
+    console.log("Served sign-in page matches the preview");
   }
   async function complete(verifier) {
     await page.waitForURL(`${callback}*`); const url = new URL(page.url());

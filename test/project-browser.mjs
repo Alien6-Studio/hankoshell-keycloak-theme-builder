@@ -5,7 +5,7 @@ const probe=createServer();await new Promise(resolve=>probe.listen(0,'127.0.0.1'
 const origin='http://127.0.0.1:'+port,server=spawn(process.execPath,[resolve('dist/cli.js'),'dev-project',file,'--port',String(port)],{stdio:['ignore','pipe','pipe']});let log='';server.stdout.on('data',chunk=>log+=chunk);server.stderr.on('data',chunk=>log+=chunk);let browser;const errors=[];
 try{
  for(let attempt=0;;attempt++){try{if((await fetch(origin,{signal:AbortSignal.timeout(1000)})).ok)break;}catch{}if(attempt===60||server.exitCode!==null)throw Error('Project preview unavailable: '+log.slice(-2000));await new Promise(resolve=>setTimeout(resolve,200));}
- browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1400,height:1000}});page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});await page.goto(origin);
+ browser=await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH, headless: true });const page=await browser.newPage({viewport:{width:1400,height:1000}});page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});await page.goto(origin);
  for(const language of ['fr','en','he']){
   await page.getByLabel('Language',{exact:true}).selectOption(language);
   for(const id of authenticationPages){await page.getByLabel('Page',{exact:true}).selectOption(id);const view=page.locator('[data-preview-page="'+id+'"] .hkc-root[lang="'+language+'"]');await view.waitFor();assert.equal(await view.getAttribute('lang'),language);assert.equal(await view.getAttribute('dir'),language==='he'?'rtl':'ltr');}

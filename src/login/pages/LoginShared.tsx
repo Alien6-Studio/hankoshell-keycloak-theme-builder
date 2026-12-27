@@ -51,7 +51,10 @@ export function UsernameField({
   i18n,
   defaultValue,
   autoFocus,
-}: Readonly<{ realm: RealmLike; i18n: I18n; defaultValue: string; autoFocus: boolean }>) {
+  passkeys = false,
+  invalid,
+}: Readonly<{ realm: RealmLike; i18n: I18n; defaultValue: string; autoFocus: boolean; passkeys?: boolean; invalid?: boolean }>) {
+  const autoComplete = realm.loginWithEmailAllowed ? "username email" : "username";
   return (
     <div className="hk-field">
       <label htmlFor="username" className="hk-label">
@@ -64,7 +67,8 @@ export function UsernameField({
         className="hk-input"
         defaultValue={defaultValue}
         autoFocus={autoFocus}
-        autoComplete={realm.loginWithEmailAllowed ? "username email" : "username"}
+        autoComplete={passkeys ? "username webauthn" : autoComplete}
+        aria-invalid={invalid}
       />
     </div>
   );

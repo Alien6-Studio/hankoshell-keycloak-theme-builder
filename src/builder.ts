@@ -25,6 +25,7 @@ const previewDependencies = [
   "keycloakify/login/UserProfileFormFields",
   "keycloakify/lib/kcSanitize",
   "keycloakify/lib/kcSanitize/index.js",
+  "keycloakify/login/pages/Login.useScript",
   "keycloakify/login/pages/LoginPassword",
   ...["en", "fr", "es", "de", "it", "pt-BR", "ar"].map(locale => "keycloakify/login/i18n/messages_defaultSet/" + locale),
 ];

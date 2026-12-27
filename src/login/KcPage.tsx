@@ -9,6 +9,7 @@ import { useComposition, compositionI18n } from "../composition-model.js";
 const DefaultPage = lazy(() => import("keycloakify/login/DefaultPage"));
 const UserProfileFormFields = lazy(() => import("keycloakify/login/UserProfileFormFields"));
 const Template = lazy(() => import("./Template.js"));
+const Login = lazy(() => import("./pages/Login.js"));
 const LoginUsername = lazy(() => import("./pages/LoginUsername.js"));
 const LoginPassword = lazy(() => import("./pages/LoginPassword.js"));
 
@@ -48,8 +49,7 @@ export default function KcPage({ kcContext }: Readonly<Props>) {
             if (preview) return <WebauthnPreview kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
             return <DefaultPage kcContext={kcContext} i18n={i18n} Template={Template} classes={classes} UserProfileFormFields={UserProfileFormFields} doMakeUserConfirmPassword={false} doUseDefaultCss={false} />;
           case "login.ftl":
-            if (preview) return <CredentialPreview kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
-            return <DefaultPage kcContext={kcContext} i18n={i18n} Template={Template} classes={classes} UserProfileFormFields={UserProfileFormFields} doMakeUserConfirmPassword={false} doUseDefaultCss={false} />;
+            return <Login kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
           case "login-username.ftl":
             return (
               <LoginUsername
