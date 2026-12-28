@@ -15,7 +15,7 @@ export function signInStructure(root) {
     const form = scope.querySelector("#kc-form-login");
     const all = selector => [...form.querySelectorAll(selector)];
     return {
-      title: scope.querySelectorAll("h1.hk-header").length,
+      title: scope.querySelectorAll("h1#kc-page-title").length,
       fields: all('input:not([type="hidden"]):not([type="checkbox"])').map(input => [input.name, input.className, input.type]),
       labels: all("label[for]").map(label => label.className),
       toggle: all(".hk-input-wrap .hk-pw-toggle .hk-password-eye").length,

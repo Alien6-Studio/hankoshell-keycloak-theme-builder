@@ -151,11 +151,13 @@ try {
   assert.equal(new URL(page.url()).searchParams.get("kc_action_status"), "cancelled");
   // Asking to sign in again keeps the account and says why the password is needed.
   {
+    verifier = randomUUID() + randomUUID();
     const auth = new URL(`${issuer}/protocol/openid-connect/auth`);
     auth.search = new URLSearchParams({ client_id: "theme-browser", redirect_uri: callback, response_type: "code", scope: "openid", state: "auth-state", prompt: "login", kc_action: "UPDATE_PASSWORD", code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256" });
     await page.goto(auth.href); await page.locator("#password").waitFor();
     assert.equal(await page.locator("#username").count(), 0);
-    assert.match(await page.locator("h1.hk-header").innerText(), /^(Confirm it\u2019s you|Confirmez votre identité)$/);
+    // A composed page keeps the title its author wrote.
+    if (!process.env.THEME_COMPOSITION_LAYOUT) assert.match(await page.locator("h1#kc-page-title").innerText(), /^(Confirm it\u2019s you|Confirmez votre identité)$/);
     assert.equal(await page.locator('[role="alert"]').count(), 0);
     await page.locator("#password").fill(password); await page.locator("#kc-login").click();
   }
