@@ -1,32 +1,47 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "keycloakify/login/KcContext";
 import type { I18n } from "../../login/i18n.js";
+import { copyFor } from "../../login/copy.js";
+import { FormActions, LogoutOtherSessions } from "../FormActions.js";
+import { PasswordField } from "../PasswordField.js";
 
-type KcContextLoginUpdatePassword = Extract<KcContext, { pageId: "login-update-password.ftl" }>;
-
+// Keycloak also hands the realm's policy to this page; Keycloakify only types it for the registration.
+type Policies = { length?: number; maxLength?: number; digits?: number; lowerCase?: number; upperCase?: number; specialChars?: number; notUsername?: boolean };
+type KcContextLoginUpdatePassword = Extract<KcContext, { pageId: "login-update-password.ftl" }> & { passwordPolicies?: Policies };
 type Props = PageProps<KcContextLoginUpdatePassword, I18n>;
 
-function EyeIcon({ open }: Readonly<{ open: boolean }>) {
-  return open ? (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-      <line x1="1" y1="1" x2="23" y2="23" />
-    </svg>
-  ) : (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-      <circle cx="12" cy="12" r="3" />
-    </svg>
-  );
-}
+const count = (value: string, pattern: RegExp) => value.match(pattern)?.length ?? 0;
 
 export default function LoginUpdatePassword({ kcContext, i18n, doUseDefaultCss, Template }: Readonly<Props>) {
-  const { url } = kcContext;
+  const { url, auth, messagesPerField, isAppInitiatedAction, passwordPolicies: policies = {} } = kcContext;
   const { msgStr } = i18n;
-  const [showPassword, setShowPassword] = useState(false);
-  const [showConfirm, setShowConfirm] = useState(false);
+  const copy = copyFor(i18n.currentLanguage.languageTag);
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const username = auth?.attemptedUsername ?? "";
+  const refused = messagesPerField.existsError("password", "password-confirm");
+  const mismatch = confirmed && confirmation !== password;
+
+  const rules = [
+    policies.length && { text: copy("policyLength", policies.length), met: password.length >= policies.length },
+    policies.maxLength && { text: copy("policyMaxLength", policies.maxLength), met: password.length <= policies.maxLength },
+    policies.digits && { text: copy("policyDigits", policies.digits), met: count(password, /\p{Nd}/gu) >= policies.digits },
+    policies.lowerCase && { text: copy("policyLowerCase", policies.lowerCase), met: count(password, /\p{Ll}/gu) >= policies.lowerCase },
+    policies.upperCase && { text: copy("policyUpperCase", policies.upperCase), met: count(password, /\p{Lu}/gu) >= policies.upperCase },
+    policies.specialChars && { text: copy("policySpecialChars", policies.specialChars), met: count(password, /[^\p{L}\p{Nd}]/gu) >= policies.specialChars },
+    policies.notUsername && { text: copy("policyNotUsername"), met: password.toLowerCase() !== username.toLowerCase() },
+  ].filter(rule => !!rule);
+
+  // A round trip to Keycloak would empty both fields, so a mismatch stays on the page. Cancelling is never held back.
+  const holdMismatch = (event: FormEvent<HTMLFormElement>) => {
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    if (submitter?.name === "cancel-aia" || confirmation === password) return;
+    event.preventDefault();
+    setConfirmed(true);
+    event.currentTarget.querySelector<HTMLInputElement>("#password-confirm")?.focus();
+  };
 
   return (
     <Template
@@ -34,61 +49,38 @@ export default function LoginUpdatePassword({ kcContext, i18n, doUseDefaultCss, 
       i18n={i18n}
       doUseDefaultCss={doUseDefaultCss}
       headerNode={msgStr("updatePasswordTitle")}
+      displayMessage={!refused}
     >
-      <form action={url.loginAction} method="post" className="hk-form">
-        <input type="hidden" id="username" name="username" value={(kcContext as any).username ?? ""} autoComplete="username" />
-        <input type="hidden" id="id-hidden-input" name="credentialId" value={(kcContext as any).credentialId ?? ""} />
-
-        <div className="hk-field">
-          <label htmlFor="password-new" className="hk-label">
-            {msgStr("passwordNew")}
-          </label>
-          <div className="hk-input-wrap">
-            <input
-              id="password-new"
-              name="password-new"
-              type={showPassword ? "text" : "password"}
-              className="hk-input hk-input--padded"
-              autoFocus
-              autoComplete="new-password"
-            />
-            <button
-              type="button"
-              className="hk-pw-toggle"
-              onClick={() => setShowPassword(v => !v)}
-              aria-label={showPassword ? "Hide password" : "Show password"}
-            >
-              <EyeIcon open={showPassword} />
-            </button>
-          </div>
-        </div>
-
-        <div className="hk-field">
-          <label htmlFor="password-confirm" className="hk-label">
-            {msgStr("passwordConfirm")}
-          </label>
-          <div className="hk-input-wrap">
-            <input
-              id="password-confirm"
-              name="password-confirm"
-              type={showConfirm ? "text" : "password"}
-              className="hk-input hk-input--padded"
-              autoComplete="new-password"
-            />
-            <button
-              type="button"
-              className="hk-pw-toggle"
-              onClick={() => setShowConfirm(v => !v)}
-              aria-label={showConfirm ? "Hide password" : "Show password"}
-            >
-              <EyeIcon open={showConfirm} />
-            </button>
-          </div>
-        </div>
-
-        <button type="submit" className="hk-btn" style={{ marginTop: "0.25rem" }}>
-          {msgStr("doSubmit")}
-        </button>
+      <form id="kc-passwd-update-form" action={url.loginAction} method="post" className="hk-form" onSubmit={holdMismatch}>
+        <input type="text" value={username} autoComplete="username" readOnly hidden />
+        <PasswordField
+          id="password-new"
+          label={msgStr("passwordNew")}
+          autoComplete="new-password"
+          i18n={i18n}
+          autoFocus
+          error={messagesPerField.existsError("password") ? messagesPerField.get("password") : undefined}
+          errorId="input-error-password"
+          describedBy={rules.length ? "password-rules" : undefined}
+          onChange={setPassword}
+        >
+          {rules.length > 0 && (
+            <ul id="password-rules" className="hk-rules">
+              {rules.map(rule => <li key={rule.text} data-met={password !== "" && rule.met}>{rule.text}</li>)}
+            </ul>
+          )}
+        </PasswordField>
+        <PasswordField
+          id="password-confirm"
+          label={msgStr("passwordConfirm")}
+          autoComplete="new-password"
+          i18n={i18n}
+          error={messagesPerField.existsError("password-confirm") ? messagesPerField.get("password-confirm") : mismatch ? msgStr("notMatchPasswordMessage") : undefined}
+          onChange={setConfirmation}
+          onBlur={() => setConfirmed(confirmation !== "")}
+        />
+        <LogoutOtherSessions i18n={i18n} />
+        <FormActions label={copy("changePassword")} cancellable={isAppInitiatedAction} i18n={i18n} />
       </form>
     </Template>
   );

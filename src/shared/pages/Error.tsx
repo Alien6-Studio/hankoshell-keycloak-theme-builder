@@ -23,7 +23,7 @@ export default function ErrorPage({ kcContext, i18n, doUseDefaultCss, Template }
       </div>
 
       {client?.baseUrl && (
-        <p style={{ marginTop: "1rem", textAlign: "center" }}>
+        <p className="hk-info">
           <a href={client.baseUrl} className="hk-link">
             {msgStr("backToApplication")}
           </a>

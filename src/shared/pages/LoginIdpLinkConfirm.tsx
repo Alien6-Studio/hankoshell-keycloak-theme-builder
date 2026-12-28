@@ -17,14 +17,10 @@ export default function LoginIdpLinkConfirm({ kcContext, i18n, doUseDefaultCss, 
       doUseDefaultCss={doUseDefaultCss}
       headerNode={msgStr("confirmLinkIdpTitle")}
     >
-      <p style={{ fontSize: "0.875rem", color: "var(--fg-muted)", margin: "0 0 1.25rem" }}>
-        {msgStr("confirmLinkIdpReviewProfile", idpAlias)}
-      </p>
-
       <div className="hk-form">
         <form action={url.loginAction} method="post">
           <input type="hidden" name="submitAction" value="updateProfile" />
-          <button type="submit" className="hk-btn hk-btn--outline" style={{ marginBottom: "0.5rem" }}>
+          <button type="submit" className="hk-btn hk-btn--outline">
             {msgStr("confirmLinkIdpReviewProfile")}
           </button>
         </form>

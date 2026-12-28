@@ -22,12 +22,12 @@ export default function SelectAuthenticator({ kcContext, i18n, doUseDefaultCss, 
           <form key={selection.authExecId} action={url.loginAction} method="post">
             <input type="hidden" name="authenticationExecution" value={selection.authExecId} />
             <button type="submit" className="hk-authenticator-item">
-              <div style={{ flex: 1, textAlign: "left" }}>
-                <div style={{ fontWeight: 500, fontSize: "0.875rem", color: "var(--fg)" }}>
+              <div>
+                <div className="hk-label">
                   {advancedMsg(selection.displayName)}
                 </div>
                 {selection.helpText && (
-                  <div style={{ fontSize: "0.8125rem", color: "var(--fg-muted)", marginTop: "0.25rem" }}>
+                  <div className="hk-help">
                     {advancedMsg(selection.helpText)}
                   </div>
                 )}

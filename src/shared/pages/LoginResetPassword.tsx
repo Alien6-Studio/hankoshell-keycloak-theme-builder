@@ -38,12 +38,12 @@ export default function LoginResetPassword({ kcContext, i18n, doUseDefaultCss, T
           />
         </div>
 
-        <button type="submit" className="hk-btn" style={{ marginTop: "0.25rem" }}>
+        <button type="submit" className="hk-btn">
           {msgStr("doSubmit")}
         </button>
       </form>
 
-      <p style={{ marginTop: "1rem", textAlign: "center" }}>
+      <p className="hk-info">
         <a href={url.loginUrl} className="hk-link">
           {msgStr("backToLogin")}
         </a>

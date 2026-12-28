@@ -9,6 +9,7 @@ import { useComposition, compositionI18n } from "../composition-model.js";
 const DefaultPage = lazy(() => import("keycloakify/login/DefaultPage"));
 const UserProfileFormFields = lazy(() => import("keycloakify/login/UserProfileFormFields"));
 const Template = lazy(() => import("./Template.js"));
+const Login = lazy(() => import("./pages/Login.js"));
 const LoginUsername = lazy(() => import("./pages/LoginUsername.js"));
 const LoginPassword = lazy(() => import("./pages/LoginPassword.js"));
 
@@ -18,6 +19,8 @@ const SharedInfo = lazy(() => import("../shared/pages/Info.js"));
 const SharedLoginPageExpired = lazy(() => import("../shared/pages/LoginPageExpired.js"));
 const SharedLoginResetPassword = lazy(() => import("../shared/pages/LoginResetPassword.js"));
 const SharedLoginUpdatePassword = lazy(() => import("../shared/pages/LoginUpdatePassword.js"));
+const SharedLoginUpdateProfile = lazy(() => import("../shared/pages/LoginUpdateProfile.js"));
+const SharedLoginConfigTotp = lazy(() => import("../shared/pages/LoginConfigTotp.js"));
 const SharedLoginVerifyEmail = lazy(() => import("../shared/pages/LoginVerifyEmail.js"));
 const SharedLoginOtp = lazy(() => import("../shared/pages/LoginOtp.js"));
 const SharedSelectAuthenticator = lazy(() => import("../shared/pages/SelectAuthenticator.js"));
@@ -48,8 +51,7 @@ export default function KcPage({ kcContext }: Readonly<Props>) {
             if (preview) return <WebauthnPreview kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
             return <DefaultPage kcContext={kcContext} i18n={i18n} Template={Template} classes={classes} UserProfileFormFields={UserProfileFormFields} doMakeUserConfirmPassword={false} doUseDefaultCss={false} />;
           case "login.ftl":
-            if (preview) return <CredentialPreview kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
-            return <DefaultPage kcContext={kcContext} i18n={i18n} Template={Template} classes={classes} UserProfileFormFields={UserProfileFormFields} doMakeUserConfirmPassword={false} doUseDefaultCss={false} />;
+            return <Login kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
           case "login-username.ftl":
             return (
               <LoginUsername
@@ -123,6 +125,10 @@ export default function KcPage({ kcContext }: Readonly<Props>) {
                 doUseDefaultCss={false}
               />
             );
+          case "login-update-profile.ftl":
+            return <SharedLoginUpdateProfile kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
+          case "login-config-totp.ftl":
+            return <SharedLoginConfigTotp kcContext={kcContext} i18n={i18n} Template={Template} doUseDefaultCss={false} />;
           case "login-verify-email.ftl":
             return (
               <SharedLoginVerifyEmail

@@ -34,7 +34,7 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
   flex-direction: column;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
   text-align: center;
 }
 
@@ -71,10 +71,11 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
 /* ── Section header (inside card) ── */
 
 .hk-header {
-  font-size: 0.9375rem;
+  font-size: 1.125rem;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--fg);
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
 }
 
 /* ── Alert / message banner ── */
@@ -134,7 +135,7 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
 
 .hk-input {
   width: 100%;
-  height: 2rem;
+  height: 2.5rem;
   padding: 0 0.75rem;
   background: var(--input-bg);
   border: 1px solid var(--border);
@@ -158,11 +159,21 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
   cursor: not-allowed;
 }
 
-.hk-input--padded { padding-right: 2.25rem; }
+.hk-input--padded { padding-inline-end: 2.5rem; }
+
+select.hk-input {
+  appearance: none;
+  padding-inline-end: 2.5rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);
+  background-position: right 1.125rem center, right 0.8125rem center;
+  background-size: 0.3125rem 0.3125rem;
+  background-repeat: no-repeat;
+}
+[dir="rtl"] select.hk-input { background-position: left 0.8125rem center, left 1.125rem center; }
 
 .hk-pw-toggle {
   position: absolute;
-  right: 0.5rem;
+  inset-inline-end: 0.5rem;
   background: none;
   border: none;
   padding: 0.25rem;
@@ -264,8 +275,8 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
 .hk-divider {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0.25rem 0;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
 }
 
 .hk-divider::before,
@@ -355,7 +366,7 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
   cursor: pointer;
   background: transparent;
   width: 100%;
-  text-align: left;
+  text-align: start;
   color: var(--fg);
   font-family: inherit;
   transition: border-color 0.15s;
@@ -434,14 +445,29 @@ export const baseCss = ` .hk-page *, .hk-page *::before, .hk-page *::after { box
 .hk-page input[type="checkbox"], .hk-page input[type="radio"] { accent-color: var(--primary); }
 .hk-page :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .hk-options, .hk-alternative, .hk-identity { margin-block: 1rem; font-size: 0.875rem; }
+.hk-text { margin: 0 0 1rem; font-size: 0.875rem; color: var(--fg-muted); }
+.hk-page .hk-help { margin: 0; }
+.hk-page .hk-header + .hk-help { margin-bottom: 1rem; }
+.hk-text + .hk-identity { margin-top: 0; }
+.hk-passkey { margin-top: 0.75rem; }
+.hk-page .hk-input:focus-visible { outline-offset: -1px; box-shadow: none; }
+.hk-field .hk-alert { margin: 0; padding: 0; border: 0; background: none; }
+.hk-rules { list-style: none; margin: 0; padding: 0; font-size: 0.8125rem; color: var(--fg-muted); }
+.hk-rules li::before { content: "○"; display: inline-block; width: 1.25rem; }
+.hk-rules li[data-met="true"] { color: var(--fg); }
+.hk-rules li[data-met="true"]::before { content: "✓"; }
+.hk-step { display: flex; flex-direction: column; gap: 0.5rem; }
+.hk-step h2 { margin: 0; }
+.hk-facts { margin: 0; font-size: 0.8125rem; }
+.hk-facts div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.25rem; }
+.hk-facts dt { color: var(--fg-muted); }
+.hk-facts dd { margin: 0; }
 .hk-alternative button { background: none; border: 0; padding: 0; font-family: inherit; cursor: pointer; }
-.hk-page #kc-totp-settings { padding-inline-start: 1.25rem; font-size: 0.875rem; }
-.hk-page #kc-totp-settings li { margin-block: 0.75rem; }
-.hk-page #kc-totp-secret-qr-code { display: block; max-width: 100%; height: auto; padding: 0.5rem; background: white; }
+.hk-page #kc-totp-secret-qr-code { display: block; max-width: 100%; height: auto; margin-inline: auto; padding: 0.5rem; background: white; border-radius: var(--control-radius); }
 .hk-page #kc-totp-secret-key { display: block; padding: 0.75rem; border: 1px solid var(--border); border-radius: var(--control-radius); font-family: monospace; overflow-wrap: anywhere; user-select: all; }
-.hk-page #kc-totp-settings-form .hk-btn { margin-block: 0.5rem; }
 .hk-recovery-codes { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; padding: 1rem 0; font-family: monospace; font-size: 0.8125rem; }
-.hk-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.hk-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.hk-actions + .hk-form { margin-top: 1rem; }
 .hk-actions .hk-btn { flex: 1; width: auto; min-width: 5rem; padding-inline: 0.5rem; }
 .hk-textarea { min-height: 6rem; padding-block: 0.5rem; }
 .hk-sr-only, .hk-page .pf-screen-reader { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

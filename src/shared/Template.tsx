@@ -6,6 +6,7 @@ import { themeVariables } from "../config.js";
 import { useTheme } from "../provider.js";
 import { ThemeToggle } from "./ThemeToggle.js";
 import type { KcContext } from "../login/KcContext.js";
+import { copyFor } from "../login/copy.js";
 import type { I18n } from "../login/i18n.js";
 
 type Props = TemplateProps<KcContext, I18n> & { css?: string; logoNode?: ReactNode };
@@ -28,7 +29,7 @@ export default function Template(props: Readonly<Props>) {
       </div>}</div>
       {headerNode && <h1 id="kc-page-title" className="hk-header">{headerNode}</h1>}
       {props.displayRequiredFields && <p className="hk-help">* {i18n.msg("requiredFields")}</p>}
-      {kcContext.auth?.showUsername && !kcContext.auth.showResetCredentials && <div className="hk-row hk-identity"><span>{kcContext.auth.attemptedUsername}</span><a className="hk-link" href={kcContext.url.loginRestartFlowUrl}>{i18n.msg("restartLoginTooltip")}</a></div>}
+      {kcContext.auth?.showUsername && !kcContext.auth.showResetCredentials && <div className="hk-row hk-identity"><span>{kcContext.auth.attemptedUsername}</span><a className="hk-link" href={kcContext.url.loginRestartFlowUrl} title={i18n.msgStr("restartLoginTooltip")}>{copyFor(locale)("otherAccount")}</a></div>}
       {message && <div role={message.type === "error" ? "alert" : "status"} className={`hk-alert hk-alert--${message.type}`}><span dangerouslySetInnerHTML={{ __html: kcSanitize(message.summary) }} /></div>}
       {children}
       {kcContext.auth?.showTryAnotherWayLink && <form id="kc-select-try-another-way-form" action={kcContext.url.loginAction} method="post" className="hk-alternative"><input type="hidden" name="tryAnotherWay" value="on" /><button className="hk-link" id="try-another-way" type="submit">{i18n.msg("doTryAnotherWay")}</button></form>}

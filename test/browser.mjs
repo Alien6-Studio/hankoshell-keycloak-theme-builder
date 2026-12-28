@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { chromium } from "playwright";
 import { authenticationPages } from "../dist/index.js";
+import { signInPage, signInStructure } from "./sign-in-page.mjs";
 
 const origin = "http://127.0.0.1:5189";
 const server = spawn(process.execPath, ["dist/cli.js", "dev", "examples/aurora/theme.json", "--port", "5189"], { stdio: ["ignore", "pipe", "pipe"] });
@@ -43,6 +44,12 @@ try {
         assert.equal(await preview.locator("#kc-totp-secret-qr-code").count(), 1);
         assert.ok(await preview.locator('[name="totpSecret"]').inputValue());
         assert.equal(await preview.locator('[name="totp"]').count(), 1);
+      }
+      if (id === "login.ftl") {
+        assert.deepEqual(await signInStructure(preview), signInPage, "Previewed sign-in page");
+        const password = preview.locator("#password");
+        await preview.locator(".hk-pw-toggle").click(); assert.equal(await password.getAttribute("type"), "text");
+        await preview.locator(".hk-pw-toggle").click(); assert.equal(await password.getAttribute("type"), "password");
       }
       if (id === "login-otp.ftl") {
         assert.equal(await preview.locator('[name="otp"]').getAttribute("autocomplete"), "one-time-code");

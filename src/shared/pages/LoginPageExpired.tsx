@@ -17,13 +17,13 @@ export default function LoginPageExpired({ kcContext, i18n, doUseDefaultCss, Tem
       doUseDefaultCss={doUseDefaultCss}
       headerNode={msgStr("pageExpiredTitle")}
     >
-      <p style={{ fontSize: "0.875rem", color: "var(--fg-muted)", margin: "0 0 1rem" }}>
+      <p className="hk-text">
         {msgStr("pageExpiredMsg1")}{" "}
-        <a href={url.loginRestartFlowUrl} className="hk-link" style={{ color: "var(--primary)" }}>
+        <a href={url.loginRestartFlowUrl}>
           {msgStr("doClickHere")}
         </a>
         {" "}{msgStr("pageExpiredMsg2")}{" "}
-        <a href={url.loginAction} className="hk-link" style={{ color: "var(--primary)" }}>
+        <a href={url.loginAction}>
           {msgStr("doClickHere")}
         </a>
       </p>

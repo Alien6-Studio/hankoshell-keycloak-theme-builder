@@ -38,9 +38,9 @@ export function SocialProviders({ providers }: Readonly<{ providers: SocialProvi
   );
 }
 
-export function SocialDivider({ i18n, margin }: Readonly<{ i18n: I18n; margin: string }>) {
+export function SocialDivider({ i18n }: Readonly<{ i18n: I18n }>) {
   return (
-    <div className="hk-divider" style={{ margin }}>
+    <div className="hk-divider">
       <span>{i18n.msgStr("identity-provider-login-label")}</span>
     </div>
   );
@@ -51,7 +51,10 @@ export function UsernameField({
   i18n,
   defaultValue,
   autoFocus,
-}: Readonly<{ realm: RealmLike; i18n: I18n; defaultValue: string; autoFocus: boolean }>) {
+  passkeys = false,
+  invalid,
+}: Readonly<{ realm: RealmLike; i18n: I18n; defaultValue: string; autoFocus: boolean; passkeys?: boolean; invalid?: boolean }>) {
+  const autoComplete = realm.loginWithEmailAllowed ? "username email" : "username";
   return (
     <div className="hk-field">
       <label htmlFor="username" className="hk-label">
@@ -64,7 +67,8 @@ export function UsernameField({
         className="hk-input"
         defaultValue={defaultValue}
         autoFocus={autoFocus}
-        autoComplete={realm.loginWithEmailAllowed ? "username email" : "username"}
+        autoComplete={passkeys ? "username webauthn" : autoComplete}
+        aria-invalid={invalid}
       />
     </div>
   );
@@ -87,9 +91,9 @@ export function RegistrationLink({
   registrationUrl,
 }: Readonly<{ i18n: I18n; registrationUrl: string }>) {
   return (
-    <p style={{ marginTop: "1.25rem", textAlign: "center", fontSize: "0.8125rem", color: "var(--fg-muted)" }}>
+    <p className="hk-info">
       {i18n.msgStr("noAccount")}{" "}
-      <a href={registrationUrl} className="hk-link" style={{ color: "var(--primary)" }}>
+      <a href={registrationUrl} className="hk-link">
         {i18n.msgStr("doRegister")}
       </a>
     </p>
