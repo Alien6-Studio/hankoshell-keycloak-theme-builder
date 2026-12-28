@@ -48,11 +48,16 @@ try{
  try {
   await page.locator('.gallery-card').first().getByRole('button',{name:'Use this theme'}).click();
   assert.equal(await page.getByRole('button',{name:'Save',exact:true}).isDisabled(),true,'A pending template must not save the previous project');
-  assert.equal(await page.getByRole('button',{name:'Publish',exact:true}).isDisabled(),true,'A pending template must not publish the previous project');
+  assert.equal(await page.getByRole('button',{name:'More actions',exact:true}).isDisabled(),true,'A pending template must not export the previous project');
   assert.equal(await page.evaluate(()=>window.saved),undefined);
  } finally { releaseValidation(); }
  await page.locator('.template-gallery').waitFor({state:'detached'});
  await page.getByRole('button',{name:"Save",exact:true}).click();await page.waitForFunction(()=>window.saved&&Object.keys(window.saved.pages).length===18);
+ assert.equal(await page.getByRole('button',{name:'Publish',exact:true}).count(),0,'Publication needs a host that provides it');
+ assert.equal(await page.getByRole('navigation',{name:'Publication journey'}).count(),0);
+ assert.notEqual(await page.locator('.hanko-theme-studio').evaluate(node=>getComputedStyle(node).getPropertyValue('--bg-surface')),'','The light theme resolves its own tokens');
+ assert.equal(await page.locator('.studio-header').evaluate(node=>getComputedStyle(node).fontFamily===getComputedStyle(document.body).fontFamily),true,'The embedded Studio keeps the typeface of its host');
+ await page.getByRole('button',{name:'More actions',exact:true}).click();await page.getByRole('menuitem',{name:'Export project',exact:true}).waitFor();await page.keyboard.press('Escape');
  await page.getByRole('combobox',{name:"Theme type"}).click();await page.getByRole('option',{name:"Account",exact:true}).click();await page.getByRole('navigation',{name:"Screen hierarchy"}).getByRole('button',{name:"Security",exact:true}).click();
  await page.setViewportSize({width:1000,height:1000});await page.screenshot({path:new URL('embedded-editor.png',output).pathname,fullPage:true});
  await page.goto(base+'/test/host.html?empty');await page.getByRole('combobox',{name:"Theme type"}).waitFor();

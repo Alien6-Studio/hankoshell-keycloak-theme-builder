@@ -18,6 +18,8 @@ const scope={postcssPlugin:'hanko-studio-scope',Rule(rule){
   for(let parent=rule.parent;parent;parent=parent.parent) if(parent.type==='rule'||parent.type==='atrule'&&/keyframes/.test(parent.name))return;
   rule.selector=selectorParser(selectors=>selectors.each(selector=>{
     const raw=String(selector).trim();
+    // A selector after a comma carries its line break; kept, it would turn the prefix into a descendant.
+    if(selector.first)selector.first.spaces.before='';
     if(raw.startsWith('.hanko-theme-studio'))return;
     if(/^:root\S/.test(raw)){selector.walkPseudos(pseudo=>{if(pseudo.value===':root')pseudo.replaceWith(selectorParser.className({value:'hanko-theme-studio'}));});return;}
     if(/:root|:host|^(?:html|body)(?:\b|$)/.test(raw)){selector.replaceWith(selectorParser().astSync('.hanko-theme-studio').first);return;}
