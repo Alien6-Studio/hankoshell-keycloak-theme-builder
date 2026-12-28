@@ -16,6 +16,7 @@ export default function ErrorPage({ kcContext, i18n, doUseDefaultCss, Template }
       kcContext={kcContext}
       i18n={i18n}
       doUseDefaultCss={doUseDefaultCss}
+      displayMessage={false}
       headerNode={msgStr("errorTitle")}
     >
       <div className="hk-alert hk-alert--error">
