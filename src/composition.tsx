@@ -2,6 +2,7 @@ import { type CSSProperties, type ReactNode } from "react";
 import type { TemplateProps } from "keycloakify/login/TemplateProps";
 import { kcSanitize } from "keycloakify/lib/kcSanitize/index.js";
 import type { KcContext } from "./login/KcContext.js";
+import { copyFor } from "./login/copy.js";
 import type { I18n } from "./login/i18n.js";
 import type { CompositionPage, CompositionStyle, StudioComposition } from "./composition-types.js";
 import {frameCss,frameVariables} from "./composition-frame.js";
@@ -35,7 +36,7 @@ export function CompositionTemplate(props: Readonly<TemplateProps<KcContext, I18
         {props.headerNode && <h1 id="kc-page-title" style={{fontFamily:a.headingFont||a.font,...elementStyle(n.styles.title)}}>{customized ? n.copy.title : props.headerNode}</h1>}
         {customized && n.copy.description && <p className="hk-help" style={elementStyle(n.styles.description)}>{n.copy.description}</p>}
         {props.displayRequiredFields && <p className="hk-help">* {i18n.msg("requiredFields")}</p>}
-        {kcContext.auth?.showUsername && !kcContext.auth.showResetCredentials && <div className="hk-row hk-identity"><span>{kcContext.auth.attemptedUsername}</span><a className="hk-link" href={kcContext.url.loginRestartFlowUrl}>{i18n.msg("restartLoginTooltip")}</a></div>}
+        {kcContext.auth?.showUsername && !kcContext.auth.showResetCredentials && <div className="hk-row hk-identity"><span>{kcContext.auth.attemptedUsername}</span><a className="hk-link" href={kcContext.url.loginRestartFlowUrl} title={i18n.msgStr("restartLoginTooltip")}>{copyFor(locale)("otherAccount")}</a></div>}
         {message && <div role={message.type === "error" ? "alert" : "status"} className={`hk-alert hk-alert--${message.type}`}><span dangerouslySetInnerHTML={{ __html: kcSanitize(message.summary) }} /></div>}
         <NativeStyles page={page} />{children}
         {kcContext.auth?.showTryAnotherWayLink && <form id="kc-select-try-another-way-form" action={kcContext.url.loginAction} method="post"><input type="hidden" name="tryAnotherWay" value="on" /><button className="hk-link" id="try-another-way" type="submit">{i18n.msg("doTryAnotherWay")}</button></form>}

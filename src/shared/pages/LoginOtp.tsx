@@ -1,6 +1,7 @@
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import type { KcContext } from "keycloakify/login/KcContext";
 import type { I18n } from "../../login/i18n.js";
+import { copyFor } from "../../login/copy.js";
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 
 type KcContextLoginOtp = Extract<KcContext, { pageId: "login-otp.ftl" }>;
@@ -25,14 +26,13 @@ export default function LoginOtp({ kcContext, i18n, doUseDefaultCss, Template }:
         {hasMultipleCredentials && (
           <div className="hk-field">
             <label htmlFor="selectedCredentialId" className="hk-label">
-              {msgStr("loginOtpOneTime")}
+              {copyFor(i18n.currentLanguage.languageTag)("totpDevice")}
             </label>
             <select
               id="selectedCredentialId"
               name="selectedCredentialId"
               className="hk-input"
               defaultValue={otpLogin.selectedCredentialId ?? ""}
-              style={{ height: "2.25rem" }}
             >
               {otpLogin.userOtpCredentials.map(cred => (
                 <option key={cred.id} value={cred.id}>
@@ -69,7 +69,7 @@ export default function LoginOtp({ kcContext, i18n, doUseDefaultCss, Template }:
           {messagesPerField.existsError("totp") && <span id="input-error-otp-code" className="hk-alert hk-alert--error" aria-live="polite" dangerouslySetInnerHTML={{ __html: kcSanitize(messagesPerField.get("totp")) }} />}
         </div>
 
-        <button id="kc-login" name="login" type="submit" className="hk-btn" style={{ marginTop: "0.25rem" }}>
+        <button id="kc-login" name="login" type="submit" className="hk-btn">
           {msgStr("doLogIn")}
         </button>
       </form>

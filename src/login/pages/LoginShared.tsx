@@ -38,9 +38,9 @@ export function SocialProviders({ providers }: Readonly<{ providers: SocialProvi
   );
 }
 
-export function SocialDivider({ i18n, margin }: Readonly<{ i18n: I18n; margin: string }>) {
+export function SocialDivider({ i18n }: Readonly<{ i18n: I18n }>) {
   return (
-    <div className="hk-divider" style={{ margin }}>
+    <div className="hk-divider">
       <span>{i18n.msgStr("identity-provider-login-label")}</span>
     </div>
   );
@@ -91,9 +91,9 @@ export function RegistrationLink({
   registrationUrl,
 }: Readonly<{ i18n: I18n; registrationUrl: string }>) {
   return (
-    <p style={{ marginTop: "1.25rem", textAlign: "center", fontSize: "0.8125rem", color: "var(--fg-muted)" }}>
+    <p className="hk-info">
       {i18n.msgStr("noAccount")}{" "}
-      <a href={registrationUrl} className="hk-link" style={{ color: "var(--primary)" }}>
+      <a href={registrationUrl} className="hk-link">
         {i18n.msgStr("doRegister")}
       </a>
     </p>

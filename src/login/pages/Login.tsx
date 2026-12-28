@@ -1,10 +1,11 @@
 import { useState } from "react";
-import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import type { PageProps } from "keycloakify/login/pages/PageProps";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
 import type { KcContext } from "../KcContext.js";
 import type { I18n } from "../i18n.js";
 import { usePresentation } from "../../presentation.js";
+import { PasswordField } from "../../shared/PasswordField.js";
+import { copyFor } from "../copy.js";
 import { useThemeConfig } from "../../shared/ThemeContext.js";
 import {
   RegistrationLink,
@@ -27,7 +28,6 @@ export default function Login({ kcContext, i18n, doUseDefaultCss, Template }: Re
   const { preview = false } = usePresentation();
   const { social_position = "after" } = useThemeConfig();
   const [submitted, setSubmitted] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
 
   const socialProviders = realm.password ? social?.providers ?? [] : [];
   const hasSocial = socialProviders.length > 0;
@@ -35,18 +35,25 @@ export default function Login({ kcContext, i18n, doUseDefaultCss, Template }: Re
   const invalid = messagesPerField.existsError("username", "password");
   const error = invalid ? messagesPerField.getFirstError("username", "password") : undefined;
 
+  // A signed-in person confirms who they are before a sensitive change.
+  const confirming = auth?.showUsername === true && usernameHidden === true;
+  const copy = copyFor(i18n.currentLanguage.languageTag);
+  const title = confirming ? copy("confirmIdentity") : msgStr("loginAccountTitle");
+  const reminder = confirming && kcContext.message?.type === "info";
+
   return (
     <Template
       kcContext={kcContext}
       i18n={i18n}
       doUseDefaultCss={doUseDefaultCss}
-      displayMessage={!invalid}
-      headerNode={socialFirst ? null : msgStr("loginAccountTitle")}
+      displayMessage={!invalid && !reminder}
+      headerNode={socialFirst && !confirming ? null : title}
     >
+      {reminder && <p className="hk-text">{copy("confirmIdentityHelp")}</p>}
       {socialFirst && (
         <>
           <SocialProviders providers={socialProviders} />
-          <SocialDivider i18n={i18n} margin="1rem 0" />
+          <SocialDivider i18n={i18n} />
         </>
       )}
 
@@ -69,37 +76,16 @@ export default function Login({ kcContext, i18n, doUseDefaultCss, Template }: Re
             />
           )}
 
-          <div className="hk-field">
-            <label htmlFor="password" className="hk-label">{msgStr("password")}</label>
-            <div className="hk-input-wrap">
-              <input
-                id="password"
-                name="password"
-                type={showPassword ? "text" : "password"}
-                className="hk-input hk-input--padded"
-                autoComplete="current-password"
-                aria-invalid={invalid}
-                aria-describedby={error ? "input-error" : undefined}
-              />
-              <button
-                type="button"
-                className="hk-pw-toggle"
-                aria-controls="password"
-                aria-label={msgStr(showPassword ? "hidePassword" : "showPassword")}
-                onClick={() => setShowPassword(value => !value)}
-              >
-                <i aria-hidden="true" className={`hk-password-eye${showPassword ? " hk-password-eye--hidden" : ""}`} />
-              </button>
-            </div>
-            {error && (
-              <span
-                id="input-error"
-                className="hk-alert hk-alert--error"
-                aria-live="polite"
-                dangerouslySetInnerHTML={{ __html: kcSanitize(error) }}
-              />
-            )}
-          </div>
+          <PasswordField
+            id="password"
+            label={msgStr("password")}
+            autoComplete="current-password"
+            i18n={i18n}
+            autoFocus={usernameHidden}
+            invalid={invalid}
+            error={error}
+            errorId="input-error"
+          />
 
           {((realm.rememberMe && !usernameHidden) || realm.resetPasswordAllowed) && (
             <div className="hk-row">
@@ -119,7 +105,6 @@ export default function Login({ kcContext, i18n, doUseDefaultCss, Template }: Re
             name="login"
             className="hk-btn"
             disabled={submitted}
-            style={{ marginTop: "0.25rem" }}
           >
             {msgStr("doLogIn")}
           </button>
@@ -130,7 +115,7 @@ export default function Login({ kcContext, i18n, doUseDefaultCss, Template }: Re
 
       {!socialFirst && hasSocial && (
         <>
-          <SocialDivider i18n={i18n} margin="1.25rem 0 1rem" />
+          <SocialDivider i18n={i18n} />
           <SocialProviders providers={socialProviders} />
         </>
       )}
@@ -159,7 +144,7 @@ function Passkey({ kcContext, i18n, preview }: Readonly<{ kcContext: KcContextLo
           ))}
         </form>
       )}
-      <button type="button" id={passkeyButtonId} className="hk-btn hk-btn--outline" style={{ marginTop: "0.75rem" }}>
+      <button type="button" id={passkeyButtonId} className="hk-btn hk-btn--outline hk-passkey">
         {i18n.msgStr("passkey-doAuthenticate")}
       </button>
       {!preview && <PasskeyScript kcContext={kcContext} i18n={i18n} />}

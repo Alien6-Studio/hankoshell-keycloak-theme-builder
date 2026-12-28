@@ -17,15 +17,15 @@ export default function LoginVerifyEmail({ kcContext, i18n, doUseDefaultCss, Tem
       doUseDefaultCss={doUseDefaultCss}
       headerNode={msgStr("emailVerifyTitle")}
     >
-      <p style={{ fontSize: "0.875rem", color: "var(--fg-muted)", margin: "0 0 1rem", lineHeight: 1.5 }}>
+      <p className="hk-text">
         {user?.email
           ? msgStr("emailVerifyInstruction1", user.email)
           : msgStr("emailVerifyInstruction1")}
       </p>
 
-      <p style={{ fontSize: "0.8125rem", color: "var(--fg-muted)", margin: 0 }}>
+      <p className="hk-help">
         {msgStr("emailVerifyInstruction2")}{" "}
-        <a href={url.loginAction} className="hk-link" style={{ color: "var(--primary)" }}>
+        <a href={url.loginAction}>
           {msgStr("doClickHere")}
         </a>{" "}
         {msgStr("emailVerifyInstruction3")}

@@ -34,7 +34,8 @@ function otp(secret) {
 try {
   await chmod(work, 0o755);
   await writeFile(join(work, "theme-test-realm.json"), JSON.stringify({
-    realm: "theme-test", enabled: true, loginTheme: themeName, registrationAllowed: true, resetPasswordAllowed: true,
+    realm: "theme-test", enabled: true, loginTheme: themeName, registrationAllowed: true, resetPasswordAllowed: true, passwordPolicy: "length(12) and digits(1)",
+    identityProviders: [{ alias: "partner", displayName: "Partner SSO", providerId: "oidc", enabled: true, config: { clientId: "partner", authorizationUrl: "https://sso.example.test/auth", tokenUrl: "https://sso.example.test/token" } }],
     internationalizationEnabled: true, supportedLocales: ["en", "fr"], defaultLocale: process.env.THEME_REGISTRATION_EMAIL_LABEL ? "fr" : "en",
     clients: [{ clientId: "theme-browser", enabled: true, publicClient: true, standardFlowEnabled: true, redirectUris: [callback], attributes: { "post.logout.redirect.uris": "+", "pkce.code.challenge.method": "S256" } }],
     users: [
@@ -140,6 +141,32 @@ try {
   await page.locator('#kc-form-buttons input[type="submit"]').click();
   await complete(verifier); await logout();
   console.log("Native self-service profile updated and persisted without administrator credentials");
+
+  // Changing a password: the policy is stated, a mismatch is caught before submission, and the change can be abandoned.
+  verifier = await login("profile-user", "UPDATE_PASSWORD");
+  await page.locator("#password-new").waitFor();
+  assert.equal(await page.locator("#password-rules li").count(), 2);
+  await page.locator('[name="cancel-aia"]').click();
+  await page.waitForURL(`${callback}*`);
+  assert.equal(new URL(page.url()).searchParams.get("kc_action_status"), "cancelled");
+  // Asking to sign in again keeps the account and says why the password is needed.
+  {
+    const auth = new URL(`${issuer}/protocol/openid-connect/auth`);
+    auth.search = new URLSearchParams({ client_id: "theme-browser", redirect_uri: callback, response_type: "code", scope: "openid", state: "auth-state", prompt: "login", kc_action: "UPDATE_PASSWORD", code_challenge: createHash("sha256").update(verifier).digest("base64url"), code_challenge_method: "S256" });
+    await page.goto(auth.href); await page.locator("#password").waitFor();
+    assert.equal(await page.locator("#username").count(), 0);
+    assert.match(await page.locator("h1.hk-header").innerText(), /^(Confirm it\u2019s you|Confirmez votre identité)$/);
+    assert.equal(await page.locator('[role="alert"]').count(), 0);
+    await page.locator("#password").fill(password); await page.locator("#kc-login").click();
+  }
+  const changed = `${randomUUID()}7`;
+  await page.locator("#password-new").fill(changed); await page.locator("#password-confirm").fill("different");
+  await page.locator('#kc-form-buttons input[type="submit"]').click();
+  await page.locator("#input-error-password-confirm").waitFor();
+  await page.locator("#password-confirm").fill(changed);
+  await page.locator('#kc-form-buttons input[type="submit"]').click();
+  await complete(verifier); await logout();
+  console.log("Password change: policy, mismatch, cancellation and re-authentication passed");
   assert.deepEqual(errors, []);
   if (process.env.QUALIFICATION_OUTPUT) await writeFile(process.env.QUALIFICATION_OUTPUT, JSON.stringify({status:'passed',image,theme:themeName,jarSha256:createHash('sha256').update(await readFile(jar)).digest('hex'),checks:[...(process.env.THEME_REGISTRATION_EMAIL_LABEL?['registration-labels']:[]),...(process.env.THEME_COMPOSITION_LAYOUT?['authored-block-dimensions']:[]),'native-OTP-enrollment-and-QR','invalid-OTP-refused','valid-OTP-login','OIDC-code-exchange','logout','recovery-codes','persisted-profile']}, null, 2)+'\n');
 } finally {

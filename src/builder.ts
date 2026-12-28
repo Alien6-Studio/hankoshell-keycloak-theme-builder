@@ -23,6 +23,7 @@ const previewDependencies = [
   "keycloakify/login/KcContext",
   "keycloakify/login/DefaultPage",
   "keycloakify/login/UserProfileFormFields",
+  "keycloakify/login/lib/kcClsx",
   "keycloakify/lib/kcSanitize",
   "keycloakify/lib/kcSanitize/index.js",
   "keycloakify/login/pages/Login.useScript",

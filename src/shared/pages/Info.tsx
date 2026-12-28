@@ -28,7 +28,6 @@ export default function Info({ kcContext, i18n, doUseDefaultCss, Template }: Rea
         <a
           href={actionUri}
           className="hk-btn"
-          style={{ marginTop: "0.5rem", textDecoration: "none" }}
         >
           {msgStr("doContinue")}
         </a>

@@ -35,7 +35,7 @@ export default function LoginUsername({ kcContext, i18n, doUseDefaultCss, Templa
       {socialFirst && (
         <>
           <SocialProviders providers={socialProviders} />
-          <SocialDivider i18n={i18n} margin="1rem 0" />
+          <SocialDivider i18n={i18n} />
         </>
       )}
 
@@ -64,7 +64,6 @@ export default function LoginUsername({ kcContext, i18n, doUseDefaultCss, Templa
           type="submit"
           name="login"
           className="hk-btn"
-          style={{ marginTop: "0.25rem" }}
         >
           {msgStr("doLogIn")}
         </button>
@@ -72,7 +71,7 @@ export default function LoginUsername({ kcContext, i18n, doUseDefaultCss, Templa
 
       {!socialFirst && hasSocial && (
         <>
-          <SocialDivider i18n={i18n} margin="1.25rem 0 1rem" />
+          <SocialDivider i18n={i18n} />
           <SocialProviders providers={socialProviders} />
         </>
       )}

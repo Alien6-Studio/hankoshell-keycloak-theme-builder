@@ -17,7 +17,7 @@ export default function LogoutConfirm({ kcContext, i18n, doUseDefaultCss, Templa
       doUseDefaultCss={doUseDefaultCss}
       headerNode={msgStr("logoutConfirmTitle")}
     >
-      <p style={{ fontSize: "0.875rem", color: "var(--fg-muted)", marginTop: 0, marginBottom: "1.25rem" }}>
+      <p className="hk-text">
         {msgStr("logoutConfirmHeader")}
       </p>
 
@@ -29,7 +29,7 @@ export default function LogoutConfirm({ kcContext, i18n, doUseDefaultCss, Templa
       </form>
 
       {!logoutConfirm.skipLink && client.baseUrl && (
-        <p style={{ marginTop: "1rem", textAlign: "center" }}>
+        <p className="hk-info">
           <a href={client.baseUrl} className="hk-link">
             {msgStr("backToApplication")}
           </a>
