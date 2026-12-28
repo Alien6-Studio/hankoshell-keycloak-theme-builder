@@ -21,6 +21,8 @@ export interface StudioPublicationHost {
 }
 export interface StudioProps {
   embedded?:boolean;
+  /** Offers the theme catalogue and personal templates. Off, the Studio edits the given project only. */
+  gallery?:boolean;
   initialView?:'editor'|'gallery';initialGallery?:{collection?:string;theme?:string;page?:string};
   context?:{kind:'organization'|'cluster';id:string;label:string;realm?:string};
   initialProject?:StudioProject;

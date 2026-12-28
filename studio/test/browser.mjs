@@ -60,6 +60,9 @@ try{
  await page.getByRole('button',{name:'More actions',exact:true}).click();await page.getByRole('menuitem',{name:'Export project',exact:true}).waitFor();await page.keyboard.press('Escape');
  await page.getByRole('combobox',{name:"Theme type"}).click();await page.getByRole('option',{name:"Account",exact:true}).click();await page.getByRole('navigation',{name:"Screen hierarchy"}).getByRole('button',{name:"Security",exact:true}).click();
  await page.setViewportSize({width:1000,height:1000});await page.screenshot({path:new URL('embedded-editor.png',output).pathname,fullPage:true});
+ await page.goto(base+'/test/host.html?single');await page.getByRole('button',{name:'Translations',exact:true}).waitFor();
+ assert.equal(await page.locator('.template-gallery').count(),0,'A single-theme host never opens the catalogue');assert.equal(await page.getByRole('button',{name:'Templates',exact:true}).count(),0);
+ await page.getByRole('button',{name:'More actions',exact:true}).click();await page.getByRole('menuitem',{name:'Export project',exact:true}).waitFor();assert.equal(await page.getByRole('menuitem',{name:'Save as template',exact:true}).count(),0);await page.keyboard.press('Escape');
  await page.goto(base+'/test/host.html?empty');await page.getByRole('combobox',{name:"Theme type"}).waitFor();
  assert.equal(errors.length,0,errors.join('\n'));console.log('Browser checks passed: catalogue, live MFA preview, 18-page apply, local save/reload, personal templates, scoped embedded CSS and shadcn navigation.');
 }finally{await browser.close();}

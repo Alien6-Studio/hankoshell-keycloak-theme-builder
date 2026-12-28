@@ -13,7 +13,7 @@ interface EmbeddedHeaderProps {
   readonly busy:boolean; readonly saving:boolean; readonly onSave?:()=>void;
   readonly canUndo:boolean; readonly canRedo:boolean; readonly onUndo:()=>void; readonly onRedo:()=>void;
   readonly onPublish?:()=>void; readonly onExport:()=>void; readonly onJson:()=>void;
-  readonly onSaveTemplate:()=>void; readonly onExportApplication:()=>void;
+  readonly gallery:boolean; readonly onSaveTemplate:()=>void; readonly onExportApplication:()=>void;
   readonly children?:ReactNode;
 }
 
@@ -22,12 +22,12 @@ export function EmbeddedHeader(props:EmbeddedHeaderProps){
   const ui=useUi(),portal=useStudioPortal(),{busy}=props;
   const actions=[
     ['Exporter le projet',Download,props.onExport],
-    ['Enregistrer comme modèle',Save,props.onSaveTemplate],
+    ...(props.gallery?[['Enregistrer comme modèle',Save,props.onSaveTemplate] as const]:[]),
     ['Écrans React/Next',Type,props.onExportApplication],
     ['JSON',Braces,props.onJson],
   ] as const;
   return <header className="studio-header">
-    <div className="studio-views" role="group" aria-label={ui('Vues du Studio')}>{views.map(([id,label,Icon])=><Button key={id} variant={props.view===id?'secondary':'ghost'} size="sm" aria-pressed={props.view===id} disabled={busy} onClick={()=>props.onView(id)}><Icon size={15}/>{ui(label)}</Button>)}</div>
+    <div className="studio-views" role="group" aria-label={ui('Vues du Studio')}>{views.filter(([id])=>props.gallery||id!=='gallery').map(([id,label,Icon])=><Button key={id} variant={props.view===id?'secondary':'ghost'} size="sm" aria-pressed={props.view===id} disabled={busy} onClick={()=>props.onView(id)}><Icon size={15}/>{ui(label)}</Button>)}</div>
     <div className="header-actions">
       {props.view==='editor'&&props.children}
       <Button variant="ghost" size="icon" aria-label={ui('Annuler')} disabled={busy||!props.canUndo} onClick={props.onUndo}><Undo2 size={17}/></Button>

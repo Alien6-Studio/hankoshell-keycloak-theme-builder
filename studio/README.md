@@ -72,13 +72,15 @@ import '@alien6-studio/hankoshell-theme-studio/styles.css';
 />
 ```
 
+Set `gallery={false}` when the host edits one theme: the catalogue, personal templates and their actions are hidden.
+
 Load this browser component without SSR in Next.js. The host owns authentication, scope enforcement and persistence; no credentials belong in project JSON. Contract endpoints expose GET `/{kind}` and POST `/validate` with `{kind,document}`. The `./contracts` export is server-only and validates the bundled schemas with Ajv. Plugin declarations do not install executable renderers. Unknown renderer types must be rejected by the host.
 
 ## Catalogue source
 
 `@alien6-studio/hankoshell-theme-catalog` provides the canonical theme manifest, 288 authored page documents, shared translations and authored layout recipes. Theme content, photographs, font sources, generation prompts and design documentation live in the [hankoshell-theme-catalog](https://github.com/Alien6-Studio/hankoshell-theme-catalog) repository. Studio owns the editing controls and generic renderer. There is no editable catalogue copy here.
 
-The builder pins the catalogue version that matches its own in both lockfiles. To update it, run `npm install --save-exact @alien6-studio/hankoshell-theme-catalog@<version>` in the builder root and in `studio/`, then rebuild Studio. Built package archives include the catalogue content and remain independently installable. The release manifest records the catalogue revision and content fingerprint.
+The builder pins one catalogue version in both lockfiles. To update it, run `npm install --save-exact @alien6-studio/hankoshell-theme-catalog@<version>` in the builder root and in `studio/`, then rebuild Studio. Built package archives include the catalogue content and remain independently installable. The release manifest records the catalogue revision and content fingerprint.
 
 The **Vibrant** filter selects Zest, Parade, Bloom and Shore. The old `design-proposals.html` URL opens this same Studio gallery. Gallery cards use four columns on large screens, three on standard desktop screens, two on tablets and one on mobile. Light/dark Studio colors are scoped to the Studio shell; each theme owns its preview colors, input placeholders and typography. Self-contained font faces require `font-src 'self' data:` in a hosting CSP; script execution remains restricted to local scripts.
 
