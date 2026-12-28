@@ -628,4 +628,7 @@ export const interfaceMessages:readonly (readonly [string,string])[]=[
   ["A divider and brand signature.", "Un séparateur et une signature de marque."],
   ["Security shortcuts", "Raccourcis de sécurité"],
   ["Links to password and two-factor authentication settings.", "Des liens vers les réglages du mot de passe et de la double authentification."],
+  ["Editor", "Éditeur"],
+  ["Studio views", "Vues du Studio"],
+  ["More actions", "Autres actions"],
 ];

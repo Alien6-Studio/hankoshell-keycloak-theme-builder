@@ -28,7 +28,7 @@ const faqs=[
  ['Can I use and host it for free?','The Studio, theme catalogue and builder are open source under Apache 2.0. Run the static editor on your own hosting, keep projects in your browser and export portable JSON. Native compilation uses the CLI with Node.js, Java and Maven.'],
  ['Can the public demo compile or deploy a Keycloak theme?','The public demo runs entirely in your browser. Editing, local project storage and JSON/React exports work here; native compilation runs on your machine with the CLI, Node.js, Java and Maven. The demo has no build service or Keycloak connection.'],
  ['Which languages are available?','Theme content supports English, French, Spanish, German, Italian, Portuguese, Arabic and Hebrew, including right-to-left layouts. The public gallery and previews start in English. Editing controls are currently French.'],
- ['Which Keycloak versions are tested?','This release is qualified against Keycloak 26.7.5 and 26.8.1. Check the release documentation before using a different server version.']
+ ['Which Keycloak versions are tested?','This release is qualified against Keycloak 26.7.5 and 26.8.4. Check the release documentation before using a different server version.']
 ];
 const schema={
  '@context':'https://schema.org','@graph':[
